@@ -120,14 +120,16 @@ button.pri:hover{transform:translateY(-1px);box-shadow:0 6px 16px color-mix(in s
 .logo.pop{animation:pop .7s}@keyframes pop{30%{transform:scale(1.4) rotate(-10deg)}60%{transform:scale(.95) rotate(6deg)}}
 @media (prefers-reduced-motion:reduce){.cf{display:none}.logo.pop{animation:none}}
 /* Фиксированная раскладка на ПК: правая колонка ровно по высоте таймера, внутри — прокрутка */
+.colin{display:flex;flex-direction:column;gap:16px}
 @media (min-width:761px){
-.layout>.col{height:0;min-height:100%;min-width:0}
-.col>.card{min-height:0;box-sizing:border-box}
-.col>#roomCard{flex:0 1 auto;max-height:55%;overflow-y:auto}
-.col>.tk{flex:1 1 0;min-height:110px;display:flex;flex-direction:column;overflow:hidden}
-.col>.tk #taskList{flex:1 1 auto;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--ln) transparent}
-.col>.achc{flex:2 1 0;min-height:140px;display:flex;flex-direction:column;overflow:hidden}
-.col>.achc .ach{flex:1 1 auto;min-height:0;max-height:none}
+.layout>.col{position:relative;align-self:stretch;min-width:0}
+.colin{position:absolute;top:0;right:0;bottom:0;left:0}
+.colin>.card{min-height:0;box-sizing:border-box}
+.colin>#roomCard{flex:0 1 auto;max-height:50%;overflow-y:auto;scrollbar-width:thin}
+.colin>.tk{flex:1 1 0;min-height:100px;display:flex;flex-direction:column;overflow:hidden}
+.colin>.tk #taskList{flex:1 1 auto;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--ln) transparent}
+.colin>.achc{flex:1.6 1 0;min-height:140px;display:flex;flex-direction:column;overflow:hidden}
+.colin>.achc .ach{flex:1 1 auto;min-height:0;max-height:none}
 }
 </style>
 </head>
@@ -161,7 +163,7 @@ button.pri:hover{transform:translateY(-1px);box-shadow:0 6px 16px color-mix(in s
     <div class="lvl"><div class="row between"><span id="lvlName">⭐ Новичок</span><span class="mu small" id="streak"></span></div><div class="goal"><i id="lvlBar"></i></div><div class="mu small" id="lvlTxt"></div></div>
     <div class="mu small">Пробел — старт / пауза</div>
   </section>
-  <div class="col">
+  <div class="col"><div class="colin">
     <section class="card" id="roomCard">
       <div class="row between"><h2>Командная комната</h2><button class="tag" id="codeTag" hidden title="Нажмите, чтобы скопировать код" aria-label="Скопировать код комнаты"></button></div>
       <p class="mu small" id="roomNote" hidden>Командные комнаты сейчас недоступны. Таймер, задачи и статистика работают в обычном режиме.</p>
@@ -184,7 +186,7 @@ button.pri:hover{transform:translateY(-1px);box-shadow:0 6px 16px color-mix(in s
     </section>
     <section class="card achc"><div class="row between"><h2>Достижения</h2><span class="mu small" id="achCount"></span></div><div class="ach" id="ach"></div></section>
     <aside class="ad" data-slot="side" hidden aria-label="Реклама"></aside>
-  </div>
+  </div></div>
   <section class="card wk"><div class="row between"><h2>Последние 7 дней</h2><span class="mu small" id="weekTotal"></span></div><div class="week" id="week" role="img" aria-label="Минуты фокуса за последние 7 дней"></div></section>
 </main>
 
