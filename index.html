@@ -35,8 +35,9 @@ html,body{min-height:100%}
 body{font-family:'Public Sans',system-ui,-apple-system,sans-serif;color:var(--tx);background:radial-gradient(800px 420px at 50% -8%,color-mix(in srgb,var(--ac) 16%,transparent),transparent),var(--bg);transition:background .6s;padding:16px 16px 28px}
 .top{max-width:860px;margin:0 auto 14px;display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:600}
 .mu{color:var(--mu)}.small{font-size:12px;line-height:1.4}
+.colL{display:flex;flex-direction:column;gap:16px;min-width:0}
 .layout{max-width:860px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
-@media (max-width:760px){.layout{grid-template-columns:minmax(0,1fr);max-width:460px}.top{max-width:460px}}
+@media (max-width:760px){.colL{display:contents}.colL .timer{order:0}.layout>.col{order:1}.colL .wk{order:2}.layout{grid-template-columns:minmax(0,1fr);max-width:460px}.top{max-width:460px}}
 .col{display:flex;flex-direction:column;gap:16px}
 .card{background:var(--sf);border:1px solid var(--ln);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:14px}
 .timer{align-items:center}
@@ -98,7 +99,7 @@ footer a{color:var(--mu);margin-right:14px}
 .wv{font:600 10px 'IBM Plex Mono',monospace;color:var(--mu);min-height:12px}.wl{font-size:11px;color:var(--mu)}
 
 .goal{height:6px;border-radius:99px;background:var(--ln);overflow:hidden;margin-top:6px}.goal i{display:block;height:100%;width:0;background:var(--ac);border-radius:99px;transition:width .4s}
-html.zen .top,html.zen .col,html.zen .info,html.zen footer,html.zen .ad,html.zen .stats{display:none!important}
+html.zen .top,html.zen .col,html.zen .wk,html.zen .info,html.zen footer,html.zen .ad,html.zen .stats{display:none!important}
 html.zen .layout{grid-template-columns:minmax(0,520px);justify-content:center}
 html.zen body{align-items:center}html.zen .ring{width:min(420px,62vh)}html.zen .time{font-size:68px}
 
@@ -137,6 +138,7 @@ button.pri:hover{transform:translateY(-1px);box-shadow:0 6px 16px color-mix(in s
 <path d="M256 150 C254 128 261 110 281 95" fill="none" stroke="#8fcb63" stroke-width="5" stroke-linecap="round" opacity="0.8"/></symbol></svg>
 <header class="top"><span class="brand"><svg class="logo" aria-hidden="true"><use href="#tom"/></svg>Pomodoro Clocker</span><nav class="nav"><span class="mu small" id="conn"></span><a href="#how">Как это работает</a><a href="articles.html">Статьи</a><a href="about.html">О Pomodoro</a><a href="#about">О сервисе</a></nav></header>
 <main class="layout">
+  <div class="colL">
   <section class="card timer">
     <div class="row between"><div class="phase"><span id="phase">ФОКУС</span> <span id="lock" hidden>🔒</span></div><span class="row" style="width:auto;gap:2px"><button class="ico" id="zen" title="Режим фокуса (клавиша F)" aria-label="Режим фокуса">⛶</button><button class="ico" id="gear" aria-label="Настройки">⚙</button></span></div>
     <div class="ring"><svg viewBox="0 0 240 240"><circle class="bgc" cx="120" cy="120" r="108"/><circle class="fgc" id="fg" cx="120" cy="120" r="108"/></svg><div class="time" id="time">25:00</div></div>
@@ -148,6 +150,8 @@ button.pri:hover{transform:translateY(-1px);box-shadow:0 6px 16px color-mix(in s
     <div class="lvl"><div class="row between"><span id="lvlName">⭐ Новичок</span><span class="mu small" id="streak"></span></div><div class="goal"><i id="lvlBar"></i></div><div class="mu small" id="lvlTxt"></div></div>
     <div class="mu small">Пробел — старт / пауза</div>
   </section>
+    <section class="card wk"><div class="row between"><h2>Последние 7 дней</h2><span class="mu small" id="weekTotal"></span></div><div class="week" id="week" role="img" aria-label="Минуты фокуса за последние 7 дней"></div></section>
+  </div>
   <div class="col">
     <section class="card" id="roomCard">
       <div class="row between"><h2>Командная комната</h2><button class="tag" id="codeTag" hidden title="Нажмите, чтобы скопировать код" aria-label="Скопировать код комнаты"></button></div>
@@ -169,7 +173,6 @@ button.pri:hover{transform:translateY(-1px);box-shadow:0 6px 16px color-mix(in s
       <div class="row"><input type="text" id="taskIn" maxlength="60" placeholder="Новая задача"><button id="taskAdd" aria-label="Добавить">+</button></div>
       <div id="taskList"></div>
     </section>
-    <section class="card"><div class="row between"><h2>Последние 7 дней</h2><span class="mu small" id="weekTotal"></span></div><div class="week" id="week" role="img" aria-label="Минуты фокуса за последние 7 дней"></div></section>
     <section class="card"><div class="row between"><h2>Достижения</h2><span class="mu small" id="achCount"></span></div><div class="ach" id="ach"></div></section>
     <aside class="ad" data-slot="side" hidden aria-label="Реклама"></aside>
   </div>
