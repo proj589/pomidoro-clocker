@@ -36,7 +36,7 @@ body{font-family:'Public Sans',system-ui,-apple-system,sans-serif;color:var(--tx
 .top{max-width:860px;margin:0 auto 14px;display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:600}
 .mu{color:var(--mu)}.small{font-size:12px;line-height:1.4}
 .layout>.wk{grid-column:1/-1}
-.layout{max-width:860px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:stretch}
+.layout{max-width:860px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
 @media (max-width:760px){.layout{grid-template-columns:minmax(0,1fr);max-width:460px}.top{max-width:460px}}
 .col{display:flex;flex-direction:column;gap:16px}
 .card{background:var(--sf);border:1px solid var(--ln);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:14px}
@@ -119,6 +119,16 @@ button.pri:hover{transform:translateY(-1px);box-shadow:0 6px 16px color-mix(in s
 .cf{position:fixed;top:-14px;font-size:20px;pointer-events:none;z-index:70}
 .logo.pop{animation:pop .7s}@keyframes pop{30%{transform:scale(1.4) rotate(-10deg)}60%{transform:scale(.95) rotate(6deg)}}
 @media (prefers-reduced-motion:reduce){.cf{display:none}.logo.pop{animation:none}}
+/* Фиксированная раскладка на ПК: правая колонка ровно по высоте таймера, внутри — прокрутка */
+@media (min-width:761px){
+.layout>.col{height:0;min-height:100%;min-width:0}
+.col>.card{min-height:0;box-sizing:border-box}
+.col>#roomCard{flex:0 1 auto;max-height:55%;overflow-y:auto}
+.col>.tk{flex:1 1 0;min-height:110px;display:flex;flex-direction:column;overflow:hidden}
+.col>.tk #taskList{flex:1 1 auto;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--ln) transparent}
+.col>.achc{flex:2 1 0;min-height:140px;display:flex;flex-direction:column;overflow:hidden}
+.col>.achc .ach{flex:1 1 auto;min-height:0;max-height:none}
+}
 </style>
 </head>
 <body>
@@ -167,12 +177,12 @@ button.pri:hover{transform:translateY(-1px);box-shadow:0 6px 16px color-mix(in s
         <div class="row between"><span class="mu small" id="roomHint">Передайте ссылку или код коллегам</span><div class="row" style="width:auto"><button id="copyLink">Ссылка</button><button id="leave">Выйти</button></div></div>
       </div>
     </section>
-    <section class="card">
+    <section class="card tk">
       <h2>Задачи</h2>
       <div class="row"><input type="text" id="taskIn" maxlength="60" placeholder="Новая задача"><button id="taskAdd" aria-label="Добавить">+</button></div>
       <div id="taskList"></div>
     </section>
-    <section class="card"><div class="row between"><h2>Достижения</h2><span class="mu small" id="achCount"></span></div><div class="ach" id="ach"></div></section>
+    <section class="card achc"><div class="row between"><h2>Достижения</h2><span class="mu small" id="achCount"></span></div><div class="ach" id="ach"></div></section>
     <aside class="ad" data-slot="side" hidden aria-label="Реклама"></aside>
   </div>
   <section class="card wk"><div class="row between"><h2>Последние 7 дней</h2><span class="mu small" id="weekTotal"></span></div><div class="week" id="week" role="img" aria-label="Минуты фокуса за последние 7 дней"></div></section>
