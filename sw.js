@@ -1,7 +1,7 @@
 /* Service worker: сайт открывается и работает без интернета. Сначала сеть, при её отсутствии — кэш.
-   Изменили файлы сайта — поменяйте номер в V (v1 → v2), чтобы старый кэш очистился. */
-const V = 'pc-v3';
-const ASSETS = ['./', 'index.html', 'about.html', 'articles.html', 'pomodoro-dlya-ucheby.html', 'kak-ne-otvlekatsya.html', 'pomodoro-dlya-komandy.html', 'kakoy-interval-vybrat.html', 'privacy.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
+   Номер версии V меняется при обновлении файлов сайта. */
+const V = 'pc-v4';
+const ASSETS = ['./', 'index.html', 'about.html', 'articles.html', 'pomodoro-dlya-ucheby.html', 'kak-ne-otvlekatsya.html', 'pomodoro-dlya-komandy.html', 'kakoy-interval-vybrat.html', 'privacy.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'og.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(
   caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())));

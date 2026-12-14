@@ -151,7 +151,7 @@ button.pri:hover{transform:translateY(-1px);box-shadow:0 6px 16px color-mix(in s
   <div class="col">
     <section class="card" id="roomCard">
       <div class="row between"><h2>Командная комната</h2><button class="tag" id="codeTag" hidden title="Нажмите, чтобы скопировать код" aria-label="Скопировать код комнаты"></button></div>
-      <p class="mu small" id="roomNote" hidden>Комнаты недоступны: не подключён сервер синхронизации (см. js/config.js). Работает одиночный режим.</p>
+      <p class="mu small" id="roomNote" hidden>Командные комнаты сейчас недоступны. Таймер, задачи и статистика работают в обычном режиме.</p>
       <div id="roomJoin" style="display:flex;flex-direction:column;gap:10px">
         <input type="text" id="nick" maxlength="20" placeholder="Ваше имя">
         <div class="row"><input type="text" id="code" maxlength="12" placeholder="Код комнаты"><button id="joinBtn">Войти</button></div>
@@ -199,16 +199,16 @@ button.pri:hover{transform:translateY(-1px);box-shadow:0 6px 16px color-mix(in s
 <div class="toast" id="toast" role="status"></div>
 <noscript><p style="text-align:center;padding:20px">Для работы таймера нужен включённый JavaScript.</p></noscript>
 <script>
-/* Настройки сайта. Меняйте только значения справа от двоеточий. */
+/* Настройки сайта. */
 window.PC_CONFIG = {
-  /* Свои MQTT-брокеры (wss://...). Пусто — используются публичные брокеры по умолчанию. */
+  /* MQTT-брокеры для комнат (wss://...). Пусто — используются публичные брокеры по умолчанию. */
   mqttBrokers: [],
-  /* Реклама. Включите (enabled: true), когда рекламная сеть одобрит сайт.
+  /* Реклама (выключена, пока не задан провайдер).
      provider: 'adsense' | 'yandex' | 'custom'; client — только для adsense.
      slots: идентификаторы блоков из кабинета сети для мест top и side
      (для custom — объекты { img, href, alt }). */
   ads: { enabled: false, provider: '', client: '', slots: { top: '', side: '' }, hideWhileFocus: true },
-  /* Ссылка «Поддержать проект» в подвале. Пусто — ссылки нет. */
+  /* Ссылка «Поддержать проект» в подвале (показывается, только если задана). */
   donateUrl: ''
 };
 </script>
@@ -398,7 +398,7 @@ const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=nu
 const DEF={work:25,short:5,long:15,cycles:4,graceSec:30,sound:true,notify:false,goal:8};
 let S={...DEF,...LS.get('pc-settings',{})};
 const D=()=>({work:S.work*60,short:S.short*60,long:S.long*60});
-// ВАЖНО: день считаем по МЕСТНОМУ времени (toISOString даёт UTC и сбрасывал статистику не в полночь)
+// день считаем по МЕСТНОМУ времени (toISOString даёт UTC и сбрасывал статистику не в полночь)
 const ld=()=>{const n=new Date();return n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0')};
 let hist=LS.get('pc-hist',{});
 let dh=LS.get('pc-dh',{}),total=LS.get('pc-total',0),ach=LS.get('pc-ach',{}),roomed=!!LS.get('pc-roomed',false);
@@ -494,7 +494,7 @@ function renderTasks(){
 function addTask(){const v=$('taskIn').value.trim();if(!v)return;const t={id:Date.now(),title:v,done:false,n:0};tasks.push(t);if(!cur)cur=t.id;$('taskIn').value='';saveT();renderTasks();draw();sync()}
 $('taskAdd').onclick=addTask;$('taskIn').onkeydown=e=>{if(e.key==='Enter')addTask()};
 
-/* ---------- командные комнаты (capability room: все, кто открыл страницу, видят друг друга) ---------- */
+/* ---------- командные комнаты (участники с одним кодом видят друг друга через MQTT) ---------- */
 let room=null,rm=null,rcode='',unsubs=[];
 const mePres=()=>{const t=tasks.find(x=>x.id===cur);return{nick:nick||'Вы',st:myState(),endsAt:running?endTs:0,done:st.done,pen:st.pen,ft:Math.floor(st.sec/60),task:t?t.title:''}};
 function sync(){if(rm)rm.presence(mePres()).catch(()=>{})}
@@ -618,8 +618,6 @@ function paintFav(l){
     favEl.type='image/png';favEl.href=c.toDataURL('image/png')}catch(e){}
 }
 async function getRoomApi(){
-  if(window.claude&&claude.use){try{const r=await claude.use('room');if(r)return r}catch(e){}}
-  if(window.PCSupabase&&PCSupabase.available())return PCSupabase;
   if(window.PCMqtt&&PCMqtt.available())return PCMqtt;
   return null;
 }
